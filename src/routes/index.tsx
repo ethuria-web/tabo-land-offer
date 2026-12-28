@@ -155,23 +155,14 @@ function Index() {
       <div className="offer-bar">
         <div className="container offer-inner">
           {active ? (
-            <>
-              <strong className="offer-highlight" aria-label="خصم 10%">
-                <span>خصم</span>
-                <bdi>10<span>%</span></bdi>
-              </strong>
-              <div className="offer-details">
-                <span>على سعر الأرض الكلي</span>
-                <span className="offer-deadline">
-                  ينتهي العرض <time dateTime="2026-12-31">31 كانون الأول 2026</time>
-                </span>
-              </div>
-            </>
+            <p className="offer-message">
+              <strong>خصم <bdi>10%</bdi></strong> على سعر الأرض الكلي – ينتهي العرض{" "}
+              <time dateTime="2026-12-31">31 كانون الأول 2026</time>
+            </p>
           ) : (
             <strong className="offer-ended">انتهى عرض نهاية 2026 – اطلب تفاصيل الخيارات الحالية</strong>
           )}
           <span className="countdown-badge" aria-live="polite">
-            <Clock3 aria-hidden="true" />
             {active
               ? remaining !== null
                 ? `متبقّي ${remaining} يومًا`
