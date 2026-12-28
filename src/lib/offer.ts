@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const OFFER = {
   discount: 10,
-  deadline: "2026-12-31T23:59:59+02:00",
+  deadline: "2027-01-31T23:59:59+02:00",
   installmentsYears: 5,
   locations: [
     {
