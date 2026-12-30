@@ -84,6 +84,7 @@
     transparent 100%
   );
   --footer: oklch(0.27 0.045 60);
+  --land-photo-shade: linear-gradient(180deg, transparent 30%, oklch(0.2 0.025 65 / 0.9) 100%);
 }
 * {
   box-sizing: border-box;
@@ -564,22 +565,31 @@ h1 {
 }
 .land-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
 }
 .land-card {
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 18px;
   overflow: hidden;
-  transition: box-shadow 0.2s;
+  background: var(--background);
+  transition: box-shadow 0.2s, border-color 0.2s;
 }
 .land-card:hover {
   box-shadow: var(--shadow);
+  border-color: var(--gold);
 }
 .land-photo {
   position: relative;
-  aspect-ratio: 1.55;
+  aspect-ratio: 1.6;
   overflow: hidden;
+}
+.land-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--land-photo-shade);
+  pointer-events: none;
 }
 .land-photo img {
   width: 100%;
@@ -592,56 +602,96 @@ h1 {
 }
 .land-badge {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  background: var(--background);
+  top: 20px;
+  right: 20px;
+  z-index: 1;
+  background: var(--gold-light);
   color: var(--primary);
-  border-radius: 3px;
-  padding: 3px 10px;
-  font-size: var(--text-small);
+  border-radius: 30px;
+  padding: 5px 14px;
+  font-size: var(--text-support);
   font-weight: 700;
 }
-.classification {
+.land-number {
   position: absolute;
-  bottom: 12px;
-  left: 12px;
+  top: 20px;
+  left: 20px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
   background: var(--primary);
   color: var(--primary-foreground);
-  border-radius: 3px;
-  padding: 2px 9px;
+  font-size: var(--text-support);
+  font-weight: 700;
+}
+.land-photo-caption {
+  position: absolute;
+  bottom: 22px;
+  right: 26px;
+  left: 26px;
+  z-index: 1;
+  color: var(--primary-foreground);
+}
+.land-photo-caption h3 {
+  font-size: var(--text-section);
+  line-height: 1.4;
+}
+.land-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.land-intro p {
+  font-size: var(--text-body);
+  min-width: 0;
+}
+.classification {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  background: var(--secondary);
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 9px;
   font-size: var(--text-small);
 }
+.classification svg {
+  width: 15px;
+  height: 15px;
+}
 .land-content {
-  padding: 23px;
+  padding: 26px;
 }
 .location-meta {
   display: flex;
   align-items: center;
   gap: 5px;
-  color: var(--muted-foreground);
-  font-size: var(--text-small);
+  color: inherit;
+  font-size: var(--text-support);
   margin-bottom: 6px;
 }
 .location-meta svg {
   width: 13px;
 }
-.land-content h3 {
-  font-size: var(--text-title);
-  line-height: 1.5;
-}
-.land-content > p {
-  font-size: var(--text-body);
-  color: var(--muted-foreground);
-  margin-top: 5px;
-  min-height: 60px;
-}
 .land-details {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  border-top: 1px solid var(--border);
-  padding-top: 15px;
-  margin-top: 15px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-top: 20px;
+}
+.land-details > div + div {
+  border-inline-start: 1px solid var(--border);
+  padding-inline-start: 18px;
 }
 .land-details small {
   display: block;
@@ -649,7 +699,8 @@ h1 {
   font-size: var(--text-small);
 }
 .land-details strong {
-  font-size: var(--text-body);
+  font-size: var(--text-subtitle);
+  color: var(--primary);
   font-weight: 700;
 }
 .land-cta {
@@ -1161,14 +1212,27 @@ h1 {
   .land-content {
     padding: 22px;
   }
-  .land-content > p {
-    min-height: 0;
+  .land-intro {
+    flex-direction: column;
+    gap: 10px;
   }
   .land-details {
     margin-top: 17px;
   }
-  .land-content h3 {
-    font-size: var(--text-title);
+  .land-photo-caption {
+    right: 22px;
+    left: 22px;
+    bottom: 18px;
+  }
+  .land-details {
+    padding: 14px;
+    gap: 10px;
+  }
+  .land-details > div + div {
+    padding-inline-start: 12px;
+  }
+  .land-details strong {
+    font-size: var(--text-body);
   }
   .steps-grid {
     grid-template-columns: 1fr 1fr;

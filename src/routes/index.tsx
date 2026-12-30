@@ -26,7 +26,6 @@ import hero from "@/assets/hero.jpg.asset.json";
 import logo from "@/assets/logo.svg.asset.json";
 import qarawa from "@/assets/qarawa.jpg.asset.json";
 import farkha from "@/assets/farkha.jpg.asset.json";
-import mazraa from "@/assets/mazraa.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -52,7 +51,9 @@ export const Route = createFileRoute("/")({
 const CTA = "اطلب تفاصيل العرض الآن";
 const PHONE = "tel:+97222974992";
 const WHATSAPP = "https://wa.me/97222974992";
-const photos = [qarawa.url, farkha.url, mazraa.url];
+const landShowcase = OFFER.locations
+  .filter((land) => land.id === "qarawa" || land.id === "farkha")
+  .map((land) => ({ ...land, photo: land.id === "qarawa" ? qarawa.url : farkha.url }));
 const faqs = [
   ["هل إرسال بياناتي يلزمني بشراء الأرض؟", "لا، الطلب للاستفسار فقط."],
   [
@@ -359,31 +360,36 @@ function Index() {
             ))}
           </div>
         </div>
-        <section id="lands" className="section container">
+        <section id="lands" className="section container land-showcase" aria-labelledby="lands-heading">
           <div className="section-top">
             <div>
-              <div className="eyebrow">ثلاثة مواقع… وحلم واحد</div>
-              <h2 className="section-heading">مخططات منظمة وإطلالات مميزة</h2>
+              <div className="eyebrow">قراوة وفرخة… وحلم واحد</div>
+              <h2 id="lands-heading" className="section-heading">مخططات منظمة وإطلالات مميزة</h2>
             </div>
             <span className="section-index">01 / مواقع الأراضي</span>
           </div>
           <div className="land-grid">
-            {OFFER.locations.map((land, i) => (
-              <article className="land-card" key={land.id}>
+            {landShowcase.map((land, i) => (
+              <article className="land-card" key={land.id} aria-labelledby={`land-${land.id}`}>
                 <div className="land-photo">
-                  <img src={photos[i]} alt={`أراضي طابو في ${land.name}`} loading="lazy" />
+                  <img src={land.photo} alt={`أراضي طابو في ${land.name}`} loading="lazy" />
                   <span className="land-badge">خصم 10%</span>
-                  {land.classification && (
-                    <span className="classification">{land.classification}</span>
-                  )}
+                  <span className="land-number" aria-hidden="true">0{i + 1}</span>
+                  <div className="land-photo-caption">
+                    <div className="location-meta">
+                      <MapPin />
+                      {land.region}
+                    </div>
+                    <h3 id={`land-${land.id}`}>{land.name}</h3>
+                  </div>
                 </div>
                 <div className="land-content">
-                  <div className="location-meta">
-                    <MapPin />
-                    {land.region}
+                  <div className="land-intro">
+                    <p>{land.description}</p>
+                    {land.classification && (
+                      <span className="classification"><FileCheck2 />{land.classification}</span>
+                    )}
                   </div>
-                  <h3>{land.name}</h3>
-                  <p>{land.description}</p>
                   <div className="land-details">
                     <div>
                       <small>المساحات</small>
@@ -394,7 +400,7 @@ function Index() {
                     <div>
                       <small>دفعة أولى</small>
                       <strong>
-                        <bdi>5,000</bdi> {land.currency}
+                        <bdi>{land.deposit.toLocaleString("en-US")}</bdi> {land.currency}
                       </strong>
                     </div>
                   </div>
